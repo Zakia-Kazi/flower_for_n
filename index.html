@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0616" />
+  <title>Flowers For You, Nayeem ♡</title>
+
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pink: #f4a6d4;
+      --pink-light: #ffd7e8;
+      --lavender: #c9a2ef;
+      --violet-deep: #130a24;
+      --midnight: #05030a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      color: #fff0f7;
+      background:
+        radial-gradient(ellipse at 50% 62%, rgba(112, 54, 158, 0.34), transparent 48%),
+        radial-gradient(ellipse at 50% 35%, #160c29 0%, #0b0616 52%, #05030a 100%);
+      font-family: "DM Sans", sans-serif;
+      user-select: none;
+    }
+
+    /* Ambient atmospheric glows */
+    .ambient {
+      position: fixed;
+      width: 42vw;
+      height: 42vw;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ambient-one { background: #8c39d5; left: -12vw; top: 20vh; }
+    .ambient-two { background: #d65ca8; right: -14vw; bottom: -8vh; }
+
+    /* Floating firefly particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe4f5 0%, #d88cf7 55%, transparent 100%);
+      box-shadow: 0 0 10px rgba(224, 134, 248, 0.85);
+      opacity: 0;
+      animation: floatParticle var(--dur, 9s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.5);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--max-op, 0.75);
+      }
+      50% {
+        transform: translateY(-48vh) translateX(var(--drift, 18px)) scale(1);
+      }
+      85% {
+        opacity: var(--max-op, 0.75);
+      }
+      100% {
+        transform: translateY(-98vh) translateX(calc(var(--drift, 18px) * -0.7)) scale(0.4);
+        opacity: 0;
+      }
+    }
+
+    /* Header */
+    .page-heading {
+      position: absolute;
+      z-index: 5;
+      top: 4.5%;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 16px;
+    }
+
+    .eyebrow {
+      color: #c79acb;
+      font: 500 9px "DM Sans", sans-serif;
+      letter-spacing: 4px;
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      margin: 0;
+      color: #e9b6f7;
+      font: italic 600 clamp(34px, 5.2vw, 56px) "Cormorant Garamond", serif;
+      text-shadow: 0 0 26px rgba(209, 132, 235, 0.55);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: #bba9c9;
+      font: 400 11px "DM Sans", sans-serif;
+      letter-spacing: 1.4px;
+    }
+
+    /* Initial TAP TO OPEN Heart Prompt */
+    .intro {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -56%) scale(1.28);
+    }
+
+    .tap-label {
+      margin: 0;
+      color: #d6a6e8;
+      font: 600 10px "DM Sans", sans-serif;
+      letter-spacing: 4px;
+      text-shadow: 0 0 15px #bd66ed;
+    }
+
+    .heart-button {
+      position: relative;
+      width: 118px;
+      height: 108px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease;
+    }
+
+    .heart-button:hover {
+      transform: scale(1.06);
+    }
+
+    .heart-svg {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      filter: drop-shadow(0 0 12px rgba(226, 114, 238, 0.8))
+              drop-shadow(0 0 32px rgba(154, 65, 224, 0.7));
+      animation: heartbeat 1.7s ease-in-out infinite;
+    }
+
+    .heart-glow {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #c852f2 0%, #7d2ae8 70%, transparent 100%);
+      filter: blur(28px);
+      opacity: 0.7;
+      animation: pulseGlow 1.7s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.06); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      14% { transform: scale(1.22); opacity: 0.9; }
+      28% { transform: scale(1); opacity: 0.65; }
+    }
+
+    .intro-note {
+      margin: 0;
+      color: #c7b5d2;
+      font: 13px "Cormorant Garamond", serif;
+      letter-spacing: 0.7px;
+      text-align: center;
+    }
+
+    /* Main Bouquet Stage */
+    .stage {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+      pointer-events: none;
+    }
+
+    .bouquet-wrapper {
+      position: relative;
+      width: min(92vw, 430px);
+      height: min(74vh, 560px);
+      margin-top: 24px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+      pointer-events: auto;
+    }
+
+    .bouquet-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 24px 45px rgba(8, 3, 18, 0.85));
+    }
+
+    /* Sequential Reveal Keyframes */
+    .bouquet-cone-group {
+      opacity: 0;
+      transform-origin: 210px 510px;
+      transform: translateY(38px) scale(0.84);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bouquet-wrapper.blooming .bouquet-cone-group {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Foliage & Stems grow upward */
+    .foliage-item {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      transform: scale(0.15) translateY(24px);
+      transition: opacity 0.8s ease,
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0.3s);
+    }
+
+    .bouquet-wrapper.blooming .foliage-item {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Individual Rose Blooms */
+    .rose-bloom {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 65%;
+      transform: scale(0.05) rotate(var(--r0, -25deg));
+      transition: opacity 0.65s ease,
+                  transform 1.05s cubic-bezier(0.18, 1.18, 0.32, 1);
+      transition-delay: var(--d, 0.5s);
+    }
+
+    .bouquet-wrapper.blooming .rose-bloom {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* Gentle living sway once bloomed */
+    .bouquet-wrapper.bloomed .rose-bloom-inner {
+      animation: roseBreathe var(--sway-dur, 4.4s) ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay, 0s);
+      transform-box: fill-box;
+      transform-origin: 50% 60%;
+    }
+
+    @keyframes roseBreathe {
+      0% { transform: rotate(-1.8deg) scale(0.99); }
+      100% { transform: rotate(2.2deg) scale(1.025); }
+    }
+
+    /* Satin Ribbon Bow */
+    .bow-group {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: 50% 35%;
+      transform: scale(0.6);
+      transition: opacity 0.7s ease 0.45s,
+                  transform 0.85s cubic-bezier(0.22, 1.25, 0.36, 1) 0.45s;
+    }
+
+    .bouquet-wrapper.blooming .bow-group {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Interactive Pink Envelope rising over the bouquet */
+    .envelope-trigger {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, 30px) scale(0.35);
+      width: 96px;
+      height: 68px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+      transition: opacity 0.85s ease,
+                  transform 1.1s cubic-bezier(0.2, 1.25, 0.35, 1);
+    }
+
+    .envelope-trigger.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .envelope-trigger.visible .envelope-card-visual {
+      animation: envelopeFloat 3s ease-in-out infinite;
+    }
+
+    .envelope-trigger:hover .envelope-card-visual {
+      transform: scale(1.09) translateY(-3px);
+      filter: drop-shadow(0 12px 26px rgba(244, 134, 198, 0.65));
+    }
+
+    .envelope-card-visual {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      filter: drop-shadow(0 10px 22px rgba(10, 4, 22, 0.65))
+              drop-shadow(0 0 14px rgba(244, 152, 206, 0.45));
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .envelope-cue {
+      position: absolute;
+      top: 106%;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: rgba(31, 15, 48, 0.82);
+      border: 1px solid rgba(244, 179, 216, 0.45);
+      color: #ffd9ec;
+      font: 500 10px "DM Sans", sans-serif;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    /* Bottom Caption & Reopen Letter Button */
+    .bouquet-caption {
+      position: absolute;
+      z-index: 6;
+      bottom: 4.5%;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease, transform 1s ease;
+      width: 92%;
+    }
+
+    .bouquet-caption.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bouquet-caption p {
+      color: #d7b8dd;
+      font: italic 18px "Cormorant Garamond", serif;
+      margin: 0 0 10px;
+    }
+
+    .letter-button {
+      border: 1px solid rgba(244, 179, 216, 0.55);
+      background: rgba(45, 21, 58, 0.68);
+      color: #ffe3f1;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font: 500 11px "DM Sans", sans-serif;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(206, 106, 177, 0.22);
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .letter-button:hover {
+      background: rgba(118, 52, 118, 0.78);
+      transform: translateY(-2px);
+    }
+
+    .letter-button span {
+      margin-left: 6px;
+    }
+
+    /* Letter Modal Overlay */
+    .letter-overlay {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(4, 3, 10, 0.8);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s, visibility 0.4s;
+      overflow-y: auto;
+    }
+
+    .letter-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .letter-card {
+      position: relative;
+      width: min(520px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 35px clamp(22px, 6vw, 48px) 28px;
+      border: 1px solid rgba(242, 177, 211, 0.45);
+      border-radius: 10px;
+      color: #5f3b50;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(255, 255, 255, 0.9), transparent 38%),
+        linear-gradient(145deg, #fff1f6, #f8dce9 55%, #f5e6f0);
+      box-shadow: 0 20px 90px rgba(0, 0, 0, 0.55), 0 0 40px rgba(211, 116, 178, 0.22);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: text;
+    }
+
+    .letter-overlay.open .letter-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-letter {
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      border: 0;
+      background: transparent;
+      color: #9b6481;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .letter-flower {
+      text-align: center;
+      color: #d47da7;
+      font-size: 25px;
+    }
+
+    .letter-kicker {
+      text-align: center;
+      color: #b17b98;
+      font: 600 9px "DM Sans", sans-serif;
+      letter-spacing: 3px;
+      margin: 8px 0;
+    }
+
+    .letter-card h2 {
+      text-align: center;
+      color: #a45178;
+      font: italic 600 clamp(25px, 5vw, 34px) "Cormorant Garamond", serif;
+      margin: 0 0 20px;
+    }
+
+    .letter-body {
+      color: #684b5b;
+      font: 16px/1.64 "Cormorant Garamond", serif;
+    }
+
+    .letter-body p {
+      margin: 0 0 12px;
+    }
+
+    .letter-signoff {
+      color: #8e5a76;
+      font: 15px/1.5 "Cormorant Garamond", serif;
+      margin: 18px 0 0;
+    }
+
+    .letter-signoff span {
+      font-style: italic;
+      font-size: 21px;
+      color: #a94f7b;
+    }
+
+    .letter-footer {
+      border-top: 1px solid rgba(172, 113, 145, 0.25);
+      margin-top: 19px;
+      padding-top: 13px;
+      text-align: center;
+      color: #a56e89;
+      font: italic 14px "Cormorant Garamond", serif;
+    }
+
+    @media (max-width: 600px) {
+      .page-heading { top: 4%; }
+      .subtitle { font-size: 9.5px; letter-spacing: 0.9px; }
+      .bouquet-wrapper {
+        width: min(94vw, 370px);
+        height: min(68vh, 490px);
+        margin-top: 16px;
+      }
+      .envelope-trigger {
+        width: 86px;
+        height: 62px;
+        top: 57%;
+      }
+      .bouquet-caption { bottom: 3.5%; }
+      .bouquet-caption p { font-size: 16px; margin-bottom: 8px; }
+      .letter-body { font-size: 15.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- Floating Firefly Particles -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="page-heading">
+    <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+    <h1>Flowers For You</h1>
+    <p class="subtitle">Three months · A thousand little memories</p>
+  </header>
+
+  <!-- Initial Heart Tap Prompt -->
+  <section class="intro" id="intro">
+    <p class="tap-label">TAP TO OPEN</p>
+    <button class="heart-button" id="openBouquet" aria-label="Open your flower bouquet">
+      <svg class="heart-svg" viewBox="0 0 100 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="heartGrad" x1="15" y1="8" x2="85" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e598ff" />
+            <stop offset="48%" stop-color="#a84de8" />
+            <stop offset="100%" stop-color="#5d21b6" />
+          </linearGradient>
+          <radialGradient id="heartHighlight" cx="35%" cy="28%" r="45%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <path d="M50 86C50 86 8 59.5 8 29.5C8 16.5 18.2 6.5 30.8 6.5C38.8 6.5 45.8 10.7 50 17.1C54.2 10.7 61.2 6.5 69.2 6.5C81.8 6.5 92 16.5 92 29.5C92 59.5 50 86 50 86Z" fill="url(#heartGrad)" />
+        <path d="M50 86C50 86 8 59.5 8 29.5C8 16.5 18.2 6.5 30.8 6.5C38.8 6.5 45.8 10.7 50 17.1C54.2 10.7 61.2 6.5 69.2 6.5C81.8 6.5 92 16.5 92 29.5C92 59.5 50 86 50 86Z" fill="url(#heartHighlight)" />
+      </svg>
+      <span class="heart-glow"></span>
+    </button>
+    <p class="intro-note">I made this little surprise for you, Nayeem.</p>
+  </section>
+
+  <!-- Main Bouquet Stage -->
+  <main class="stage">
+    <div class="bouquet-wrapper" id="bouquetWrapper" aria-label="Animated bouquet of pink and lavender roses">
+      <svg class="bouquet-svg" id="bouquetSvg" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Back inner lining of lavender wrapping paper -->
+          <linearGradient id="wrapBackGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#4e2c7a" />
+            <stop offset="45%" stop-color="#2c164a" />
+            <stop offset="100%" stop-color="#170a2b" />
+          </linearGradient>
+
+          <!-- Outer left & right folded lavender wrapper sheets -->
+          <linearGradient id="wrapLeftGrad" x1="0" y1="0.1" x2="1" y2="0.9">
+            <stop offset="0%" stop-color="#9e74d4" />
+            <stop offset="45%" stop-color="#6b42a6" />
+            <stop offset="100%" stop-color="#3a1e66" />
+          </linearGradient>
+
+          <linearGradient id="wrapRightGrad" x1="1" y1="0.1" x2="0" y2="0.9">
+            <stop offset="0%" stop-color="#b48be6" />
+            <stop offset="45%" stop-color="#764bb3" />
+            <stop offset="100%" stop-color="#3f216e" />
+          </linearGradient>
+
+          <linearGradient id="wrapFrontCenterGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#8b5ec7" />
+            <stop offset="55%" stop-color="#583191" />
+            <stop offset="100%" stop-color="#2b144f" />
+          </linearGradient>
+
+          <!-- Satin Ribbon Gradients -->
+          <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c395f5" />
+            <stop offset="50%" stop-color="#8b52cf" />
+            <stop offset="100%" stop-color="#582b94" />
+          </linearGradient>
+
+          <linearGradient id="ribbonTailGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#9760d9" />
+            <stop offset="100%" stop-color="#48207d" />
+          </linearGradient>
+
+          <!-- Leaf & Stem Gradients -->
+          <linearGradient id="leafDarkGrad" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#3f7d58" />
+            <stop offset="55%" stop-color="#224c36" />
+            <stop offset="100%" stop-color="#112b1e" />
+          </linearGradient>
+
+          <linearGradient id="leafTealGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#548c7a" />
+            <stop offset="100%" stop-color="#1d3d35" />
+          </linearGradient>
+
+          <!-- Rose Petal Gradients (Pink-Rose & Soft Lilac-Pink) -->
+          <radialGradient id="roseOuterPink" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffd9eb" />
+            <stop offset="45%" stop-color="#f28ec0" />
+            <stop offset="85%" stop-color="#c44b89" />
+            <stop offset="100%" stop-color="#8a285c" />
+          </radialGradient>
+
+          <radialGradient id="roseMidPink" cx="50%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffe6f2" />
+            <stop offset="50%" stop-color="#eb78b2" />
+            <stop offset="100%" stop-color="#a83670" />
+          </radialGradient>
+
+          <radialGradient id="roseInnerPink" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ffbfd9" />
+            <stop offset="60%" stop-color="#d64d90" />
+            <stop offset="100%" stop-color="#7d1f4f" />
+          </radialGradient>
+
+          <!-- Lilac-Blush Rose Variant for rich bouquet depth -->
+          <radialGradient id="roseOuterLilac" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#f7e3ff" />
+            <stop offset="45%" stop-color="#dfa0f2" />
+            <stop offset="85%" stop-color="#a85bc4" />
+            <stop offset="100%" stop-color="#6e2e8a" />
+          </radialGradient>
+
+          <radialGradient id="roseMidLilac" cx="50%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#fbeeff" />
+            <stop offset="50%" stop-color="#cf84e6" />
+            <stop offset="100%" stop-color="#8b3fa8" />
+          </radialGradient>
+
+          <radialGradient id="roseInnerLilac" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#ecc2fa" />
+            <stop offset="60%" stop-color="#b259cf" />
+            <stop offset="100%" stop-color="#63227d" />
+          </radialGradient>
+
+          <!-- Soft drop shadow for layered petals -->
+          <filter id="petalShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2a0822" flood-opacity="0.38" />
+          </filter>
+
+          <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- LAYER 1: Back Cone Wrapper & Upper Flaps -->
+        <g class="bouquet-cone-group" id="coneBackLayer">
+          <!-- Tall back paper peak -->
+          <path d="M210 52 L322 145 L278 395 L142 395 L98 145 Z" fill="url(#wrapBackGrad)" stroke="#b68ef0" stroke-opacity="0.28" stroke-width="1" />
+          <!-- Left back folded wing -->
+          <path d="M98 145 L58 195 L138 395 L175 395 Z" fill="#43236e" stroke="#b68ef0" stroke-opacity="0.22" stroke-width="1" />
+          <!-- Right back folded wing -->
+          <path d="M322 145 L362 195 L282 395 L245 395 Z" fill="#4b287a" stroke="#b68ef0" stroke-opacity="0.22" stroke-width="1" />
+          <!-- Inner dark hollow depth -->
+          <ellipse cx="210" cy="245" rx="115" ry="95" fill="#140826" opacity="0.72" />
+        </g>
+
+        <!-- LAYER 2: Foliage, Eucalyptus Stems & Baby's Breath (populated via JS for crispness) -->
+        <g id="foliageLayer"></g>
+
+        <!-- LAYER 3: Sequential Blooming Roses (populated via JS in layered back-to-front order) -->
+        <g id="rosesLayer"></g>
+
+        <!-- LAYER 4: Front Folded Wrapping Cone & Satin Bow -->
+        <g class="bouquet-cone-group" id="coneFrontLayer">
+          <!-- Left front folded sheet -->
+          <path d="M74 232 C118 258, 165 305, 198 392 L206 530 C184 526, 174 514, 170 492 L122 365 C96 310, 76 268, 74 232 Z"
+                fill="url(#wrapLeftGrad)" stroke="#d3b3ff" stroke-opacity="0.35" stroke-width="1" />
+
+          <!-- Right front folded sheet -->
+          <path d="M346 232 C302 258, 255 305, 222 392 L214 530 C236 526, 246 514, 250 492 L298 365 C324 310, 344 268, 346 232 Z"
+                fill="url(#wrapRightGrad)" stroke="#dfc4ff" stroke-opacity="0.38" stroke-width="1" />
+
+          <!-- Center front overlapping fold -->
+          <path d="M132 288 Q210 326 288 288 L234 404 L186 404 Z"
+                fill="url(#wrapFrontCenterGrad)" stroke="#cfaeff" stroke-opacity="0.32" stroke-width="1" />
+
+          <!-- Subtle crease highlight lines -->
+          <path d="M104 254 L194 388" stroke="#e6d0ff" stroke-opacity="0.22" stroke-width="1.2" />
+          <path d="M316 254 L226 388" stroke="#e6d0ff" stroke-opacity="0.25" stroke-width="1.2" />
+        </g>
+
+        <!-- LAYER 5: Tied Satin Ribbon & Trailing Ends -->
+        <g class="bow-group" id="bowLayer">
+          <!-- Trailing ribbon tails -->
+          <path d="M202 396 C188 432, 166 472, 146 508 L164 504 L173 518 C188 482, 200 442, 208 400 Z"
+                fill="url(#ribbonTailGrad)" stroke="#cfaeff" stroke-opacity="0.3" stroke-width="0.8" />
+          <path d="M218 396 C232 432, 254 472, 274 508 L256 504 L247 518 C232 482, 220 442, 212 400 Z"
+                fill="url(#ribbonTailGrad)" stroke="#cfaeff" stroke-opacity="0.3" stroke-width="0.8" />
+
+          <!-- Waistband wrap -->
+          <rect x="183" y="384" width="54" height="15" rx="6" fill="url(#ribbonGrad)" stroke="#e4ceff" stroke-opacity="0.4" stroke-width="0.8" />
+
+          <!-- Left & Right Bow Loops -->
+          <path d="M206 391 C174 364, 142 372, 148 394 C153 412, 184 405, 206 394 Z"
+                fill="url(#ribbonGrad)" stroke="#e8d4ff" stroke-opacity="0.45" stroke-width="1" />
+          <path d="M214 391 C246 364, 278 372, 272 394 C267 412, 236 405, 214 394 Z"
+                fill="url(#ribbonGrad)" stroke="#e8d4ff" stroke-opacity="0.45" stroke-width="1" />
+
+          <!-- Inner bow folds -->
+          <path d="M202 392 C182 380, 166 385, 169 393" fill="none" stroke="#3c186e" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+          <path d="M218 392 C238 380, 254 385, 251 393" fill="none" stroke="#3c186e" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Center Ribbon Knot -->
+          <rect x="200" y="382" width="20" height="19" rx="6" fill="#b785f2" stroke="#f0e2ff" stroke-opacity="0.6" stroke-width="1" />
+        </g>
+      </svg>
+
+      <!-- Floating Pink Wax-Sealed Envelope Button (appears after bloom) -->
+      <button class="envelope-trigger" id="envelopeTrigger" aria-label="Open your love letter">
+        <svg class="envelope-card-visual" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envBody" x1="0" y1="0" x2="120" y2="84" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffd6ea" />
+              <stop offset="55%" stop-color="#f7a8d0" />
+              <stop offset="100%" stop-color="#e37eb3" />
+            </linearGradient>
+            <linearGradient id="envFlap" x1="60" y1="0" x2="60" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffeaf4" />
+              <stop offset="100%" stop-color="#f49ac8" />
+            </linearGradient>
+          </defs>
+          <!-- Envelope Base -->
+          <rect x="4" y="4" width="112" height="76" rx="10" fill="url(#envBody)" stroke="#fff0f7" stroke-width="2" />
+          <!-- Bottom & Side Fold Lines -->
+          <path d="M8 76 L48 44 M112 76 L72 44" stroke="#c95b95" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+          <!-- Top Triangular Flap -->
+          <path d="M6 8 L60 49 L114 8" fill="url(#envFlap)" stroke="#c95b95" stroke-opacity="0.4" stroke-width="1.6" stroke-linejoin="round" />
+          <!-- Heart Wax Seal -->
+          <circle cx="60" cy="46" r="13" fill="#c93b7b" stroke="#ffd8eb" stroke-width="1.5" />
+          <path d="M60 52.5C60 52.5 52.5 47.8 52.5 42.8C52.5 40.5 54.3 38.8 56.5 38.8C57.9 38.8 59.2 39.5 60 40.6C60.8 39.5 62.1 38.8 63.5 38.8C65.7 38.8 67.5 40.5 67.5 42.8C67.5 47.8 60 52.5 60 52.5Z" fill="#ffe6f2" />
+        </svg>
+        <span class="envelope-cue">Tap to read ♡</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Bottom Caption & Fallback Button -->
+  <section class="bouquet-caption" id="bouquetCaption">
+    <p>For our little story ♡</p>
+    <button id="letterButton" class="letter-button">Open your letter <span>✉</span></button>
+  </section>
+
+  <!-- Full Letter Modal -->
+  <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+    <article class="letter-card">
+      <button class="close-letter" id="closeLetter" aria-label="Close letter">×</button>
+      <div class="letter-flower">✿</div>
+      <p class="letter-kicker">A LETTER FOR YOU</p>
+      <h2>Happy 3 Months, Nayeem ♡</h2>
+      <div class="letter-body">
+        <p>I don't know how to explain how much these three months mean to me. Maybe three months isn't a very long time, but somehow you've become such an important part of my everyday life.</p>
+        <p>I'll keep the little things close to my heart — our random conversations, the silly moments, the times we make each other smile, and even the moments when things don't go perfectly.</p>
+        <p>I know we're not perfect. We might misunderstand each other sometimes or struggle to explain what we're feeling. But I hope we keep choosing patience, honesty and understanding.</p>
+        <p>I'm genuinely glad our paths crossed, Nayeem. Thank you for being part of these three months and for giving me memories I'll always look back on fondly.</p>
+        <p>Here's to more laughter, more little moments, and many more chapters of our story.</p>
+      </div>
+      <p class="letter-signoff">With love,<br /><span>Saba ♡</span></p>
+      <div class="letter-footer">P.S. You're one of my favourite parts of this year.</div>
+    </article>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. FLOATING FIREFLY PARTICLES
+    // =========================================================================
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 34;
+
+    for (let i = 0; i < particleCount; i++) {
+      const dot = document.createElement('span');
+      dot.className = 'particle';
+      const size = (2 + Math.random() * 4.5).toFixed(1);
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+      dot.style.setProperty('--dur', `${(7 + Math.random() * 8).toFixed(2)}s`);
+      dot.style.setProperty('--delay', `${(-Math.random() * 12).toFixed(2)}s`);
+      dot.style.setProperty('--drift', `${((Math.random() - 0.5) * 60).toFixed(1)}px`);
+      dot.style.setProperty('--max-op', `${(0.35 + Math.random() * 0.55).toFixed(2)}`);
+      particlesContainer.appendChild(dot);
+    }
+
+    // =========================================================================
+    // 2. PROCEDURAL LAYERED BOTANICAL SVG BOUQUET GENERATOR
+    // =========================================================================
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const foliageLayer = document.getElementById('foliageLayer');
+    const rosesLayer = document.getElementById('rosesLayer');
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    /**
+     * Builds lush greenery stems, serrated rose leaves, and delicate baby's breath clusters
+     */
+    function buildFoliageAndFillers() {
+      // Tall slender botanical sprigs emerging from upper & side edges
+      const sprigs = [
+        { x1: 210, y1: 280, cx: 145, cy: 165, x2: 112, y2: 96, delay: 0.25 },
+        { x1: 210, y1: 280, cx: 275, cy: 165, x2: 308, y2: 96, delay: 0.3 },
+        { x1: 210, y1: 290, cx: 115, cy: 205, x2: 76, y2: 152, delay: 0.35 },
+        { x1: 210, y1: 290, cx: 305, cy: 205, x2: 344, y2: 152, delay: 0.4 },
+        { x1: 210, y1: 260, cx: 185, cy: 145, x2: 172, y2: 78, delay: 0.28 },
+        { x1: 210, y1: 260, cx: 235, cy: 145, x2: 248, y2: 78, delay: 0.32 }
+      ];
+
+      sprigs.forEach((s) => {
+        const g = createSvgEl('g', {
+          class: 'foliage-item',
+          style: `--d: ${s.delay}s;`
+        });
+
+        const stem = createSvgEl('path', {
+          d: `M ${s.x1} ${s.y1} Q ${s.cx} ${s.cy} ${s.x2} ${s.y2}`,
+          fill: 'none',
+          stroke: '#558c73',
+          'stroke-width': '2',
+          'stroke-linecap': 'round',
+          opacity: '0.75'
+        });
+        g.appendChild(stem);
+
+        // Eucalyptus round leaves along the upper portion of the sprig
+        for (let t = 0.45; t <= 0.96; t += 0.16) {
+          const mt = 1 - t;
+          const px = mt * mt * s.x1 + 2 * mt * t * s.cx + t * t * s.x2;
+          const py = mt * mt * s.y1 + 2 * mt * t * s.cy + t * t * s.y2;
+          const side = Math.round(t * 10) % 2 === 0 ? 1 : -1;
+
+          const leaf = createSvgEl('ellipse', {
+            cx: px + side * 7,
+            cy: py - 2,
+            rx: '8.5',
+            ry: '5.5',
+            fill: 'url(#leafTealGrad)',
+            stroke: '#8ec4b0',
+            'stroke-opacity': '0.35',
+            'stroke-width': '0.7',
+            transform: `rotate(${side * 28} ${px + side * 7} ${py - 2})`
+          });
+          g.appendChild(leaf);
+        }
+
+        // Tiny glowing baby's breath buds at the tip
+        const budOffsets = [
+          [0, 0], [-7, 6], [7, 5], [-4, -7], [5, -6]
+        ];
+        budOffsets.forEach(([ox, oy]) => {
+          const bud = createSvgEl('circle', {
+            cx: s.x2 + ox,
+            cy: s.y2 + oy,
+            r: '2.7',
+            fill: '#ffe9f7',
+            filter: 'url(#softGlow)'
+          });
+          g.appendChild(bud);
+        });
+
+        foliageLayer.appendChild(g);
+      });
+
+      // Broad dark-emerald rose leaves framing the outer rim of the bouquet
+      const roseLeaves = [
+        { x: 112, y: 196, rot: -48, scale: 1.05, delay: 0.35 },
+        { x: 308, y: 196, rot: 48, scale: 1.05, delay: 0.38 },
+        { x: 96, y: 244, rot: -68, scale: 0.95, delay: 0.45 },
+        { x: 324, y: 244, rot: 68, scale: 0.95, delay: 0.48 },
+        { x: 146, y: 138, rot: -26, scale: 0.92, delay: 0.32 },
+        { x: 274, y: 138, rot: 26, scale: 0.92, delay: 0.34 },
+        { x: 132, y: 282, rot: -82, scale: 0.88, delay: 0.55 },
+        { x: 288, y: 282, rot: 82, scale: 0.88, delay: 0.58 }
+      ];
+
+      roseLeaves.forEach((lf) => {
+        const g = createSvgEl('g', {
+          class: 'foliage-item',
+          style: `--d: ${lf.delay}s;`
+        });
+
+        const inner = createSvgEl('g', {
+          transform: `translate(${lf.x}, ${lf.y}) rotate(${lf.rot}) scale(${lf.scale})`
+        });
+
+        // Sculpted pointed rose leaf silhouette
+        const blade = createSvgEl('path', {
+          d: 'M 0 0 C -18 -14, -22 -42, 0 -64 C 22 -42, 18 -14, 0 0 Z',
+          fill: 'url(#leafDarkGrad)',
+          stroke: '#72b88d',
+          'stroke-opacity': '0.38',
+          'stroke-width': '0.9'
+        });
+        inner.appendChild(blade);
+
+        // Central vein & side veins
+        const midrib = createSvgEl('path', {
+          d: 'M 0 -3 L 0 -58 M 0 -20 L -9 -30 M 0 -20 L 9 -30 M 0 -36 L -8 -45 M 0 -36 L 8 -45',
+          fill: 'none',
+          stroke: '#9be0b5',
+          'stroke-opacity': '0.4',
+          'stroke-width': '0.9',
+          'stroke-linecap': 'round'
+        });
+        inner.appendChild(midrib);
+
+        g.appendChild(inner);
+        foliageLayer.appendChild(g);
+      });
+    }
+
+    /**
+     * Generates a lush multi-layered botanical rose SVG group with:
+     * - Outer wide sculpted petals
+     * - Mid cupped petals
+     * - Inner spiraled petals
+     * - Warm glowing heart center
+     */
+    function createRoseSvg(cfg) {
+      const { x, y, scale = 1, variant = 'pink', delay = 0.5, seed = 0 } = cfg;
+
+      const outerGrad = variant === 'lilac' ? 'url(#roseOuterLilac)' : 'url(#roseOuterPink)';
+      const midGrad = variant === 'lilac' ? 'url(#roseMidLilac)' : 'url(#roseMidPink)';
+      const innerGrad = variant === 'lilac' ? 'url(#roseInnerLilac)' : 'url(#roseInnerPink)';
+      const rimStroke = variant === 'lilac' ? '#f8e6ff' : '#ffe3f1';
+
+      const wrapper = createSvgEl('g', {
+        class: 'rose-bloom',
+        style: `--d: ${delay}s; --r0: ${(seed % 2 === 0 ? -28 : 28)}deg;`
+      });
+
+      const positioner = createSvgEl('g', {
+        transform: `translate(${x}, ${y}) scale(${scale})`
+      });
+
+      const swayInner = createSvgEl('g', {
+        class: 'rose-bloom-inner',
+        style: `--sway-dur: ${(3.8 + (seed % 5) * 0.45).toFixed(2)}s; --sway-delay: ${(seed * 0.25).toFixed(2)}s;`,
+        filter: 'url(#petalShadow)'
+      });
+
+      // 1. Outer Ring (6 broad cupped petals)
+      const outerCount = 6;
+      for (let i = 0; i < outerCount; i++) {
+        const ang = (i * 360) / outerCount + seed * 19;
+        const p = createSvgEl('path', {
+          d: 'M 0 6 C -24 4, -34 -22, -16 -36 C -6 -43, 6 -43, 16 -36 C 34 -22, 24 4, 0 6 Z',
+          fill: outerGrad,
+          stroke: rimStroke,
+          'stroke-opacity': '0.42',
+          'stroke-width': '0.85',
+          transform: `rotate(${ang})`
+        });
+        swayInner.appendChild(p);
+      }
+
+      // 2. Second Ring (5 overlapping sculpted mid petals)
+      const midCount = 5;
+      for (let i = 0; i < midCount; i++) {
+        const ang = (i * 360) / midCount + 32 + seed * 23;
+        const p = createSvgEl('path', {
+          d: 'M 0 4 C -19 2, -26 -17, -12 -28 C -4 -33, 4 -33, 12 -28 C 26 -17, 19 2, 0 4 Z',
+          fill: midGrad,
+          stroke: rimStroke,
+          'stroke-opacity': '0.48',
+          'stroke-width': '0.8',
+          transform: `rotate(${ang})`
+        });
+        swayInner.appendChild(p);
+      }
+
+      // 3. Inner Spiraled Petals (5 tightly curled petals)
+      const innerCount = 5;
+      for (let i = 0; i < innerCount; i++) {
+        const ang = (i * 360) / innerCount + 14 + seed * 31;
+        const p = createSvgEl('path', {
+          d: 'M 0 3 C -13 1, -17 -12, -8 -19 C -2 -23, 3 -23, 9 -19 C 17 -12, 13 1, 0 3 Z',
+          fill: innerGrad,
+          stroke: rimStroke,
+          'stroke-opacity': '0.52',
+          'stroke-width': '0.75',
+          transform: `rotate(${ang})`
+        });
+        swayInner.appendChild(p);
+      }
+
+      // 4. Tight Rosebud Center Spiral
+      const budCore = createSvgEl('circle', {
+        cx: '0',
+        cy: '-2',
+        r: '6.5',
+        fill: innerGrad,
+        stroke: rimStroke,
+        'stroke-opacity': '0.6',
+        'stroke-width': '0.8'
+      });
+      swayInner.appendChild(budCore);
+
+      const spiralSwirl = createSvgEl('path', {
+        d: 'M -3 -2 C -3 -5, 3 -5, 3 -2 C 3 1, -1.5 2, -1.5 -1',
+        fill: 'none',
+        stroke: '#fff2f8',
+        'stroke-opacity': '0.75',
+        'stroke-width': '1.1',
+        'stroke-linecap': 'round'
+      });
+      swayInner.appendChild(spiralSwirl);
+
+      positioner.appendChild(swayInner);
+      wrapper.appendChild(positioner);
+      return wrapper;
+    }
+
+    /**
+     * Arranges 15 roses in a full, rounded bouquet dome with staggered bloom delays
+     */
+    function buildBouquetRoses() {
+      // Ordered from back/top rows to front/bottom rows for natural 2.5D overlap
+      const roseLayout = [
+        // Back crown row
+        { x: 172, y: 124, scale: 0.84, variant: 'lilac', delay: 0.72, seed: 1 },
+        { x: 212, y: 114, scale: 0.90, variant: 'pink',  delay: 0.65, seed: 2 },
+        { x: 252, y: 126, scale: 0.84, variant: 'lilac', delay: 0.75, seed: 3 },
+
+        // Upper-mid row
+        { x: 134, y: 162, scale: 0.92, variant: 'pink',  delay: 0.85, seed: 4 },
+        { x: 186, y: 158, scale: 0.98, variant: 'pink',  delay: 0.58, seed: 5 },
+        { x: 236, y: 158, scale: 0.98, variant: 'lilac', delay: 0.62, seed: 6 },
+        { x: 286, y: 164, scale: 0.92, variant: 'pink',  delay: 0.88, seed: 7 },
+
+        // Center heart row (hero roses)
+        { x: 118, y: 212, scale: 0.94, variant: 'lilac', delay: 0.98, seed: 8 },
+        { x: 164, y: 204, scale: 1.06, variant: 'pink',  delay: 0.50, seed: 9 },
+        { x: 212, y: 198, scale: 1.12, variant: 'pink',  delay: 0.45, seed: 10 },
+        { x: 258, y: 205, scale: 1.05, variant: 'pink',  delay: 0.54, seed: 11 },
+        { x: 302, y: 214, scale: 0.94, variant: 'lilac', delay: 1.02, seed: 12 },
+
+        // Front lower rim row nestled into the wrap
+        { x: 148, y: 254, scale: 0.96, variant: 'pink',  delay: 1.12, seed: 13 },
+        { x: 210, y: 252, scale: 1.06, variant: 'lilac', delay: 1.08, seed: 14 },
+        { x: 272, y: 255, scale: 0.96, variant: 'pink',  delay: 1.16, seed: 15 }
+      ];
+
+      roseLayout.forEach((cfg) => {
+        rosesLayer.appendChild(createRoseSvg(cfg));
+      });
+    }
+
+    buildFoliageAndFillers();
+    buildBouquetRoses();
+
+    // =========================================================================
+    // 3. INTERACTIVE SEQUENCE (HEART TAP -> BLOOM -> ENVELOPE -> LETTER)
+    // =========================================================================
+    const introEl = document.getElementById('intro');
+    const openBouquetBtn = document.getElementById('openBouquet');
+    const bouquetWrapper = document.getElementById('bouquetWrapper');
+    const envelopeTrigger = document.getElementById('envelopeTrigger');
+    const bouquetCaption = document.getElementById('bouquetCaption');
+    const letterButton = document.getElementById('letterButton');
+    const letterOverlay = document.getElementById('letterOverlay');
+    const closeLetterBtn = document.getElementById('closeLetter');
+
+    let isOpened = false;
+
+    function triggerBouquetSequence() {
+      if (isOpened) return;
+      isOpened = true;
+
+      // 1. Fade out the glowing heart
+      introEl.classList.add('hidden');
+
+      // 2. Start sequential bouquet blooming
+      requestAnimationFrame(() => {
+        bouquetWrapper.classList.add('blooming');
+      });
+
+      // 3. Activate gentle breathing sway once petals open
+      setTimeout(() => {
+        bouquetWrapper.classList.add('bloomed');
+      }, 1850);
+
+      // 4. Float the pink wax-sealed envelope up over the bouquet (like the video)
+      setTimeout(() => {
+        envelopeTrigger.classList.add('visible');
+        bouquetCaption.classList.add('visible');
+      }, 2150);
+    }
+
+    openBouquetBtn.addEventListener('click', triggerBouquetSequence);
+
+    // Letter modal controls
+    function openLetterModal() {
+      letterOverlay.classList.add('open');
+      letterOverlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLetterModal() {
+      letterOverlay.classList.remove('open');
+      letterOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    envelopeTrigger.addEventListener('click', openLetterModal);
+    letterButton.addEventListener('click', openLetterModal);
+    closeLetterBtn.addEventListener('click', closeLetterModal);
+
+    letterOverlay.addEventListener('click', (e) => {
+      if (e.target === letterOverlay) closeLetterModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && letterOverlay.classList.contains('open')) {
+        closeLetterModal();
+      }
+    });
+
+    // =========================================================================
+    // 4. SUBTLE 2.5D PARALLAX TILT ON POINTER / TOUCH MOVE
+    // =========================================================================
+    function handleTilt(clientX, clientY) {
+      if (!isOpened) return;
+      const nx = (clientX / window.innerWidth - 0.5) * 2;  // -1 to 1
+      const ny = (clientY / window.innerHeight - 0.5) * 2; // -1 to 1
+      const rotY = nx * 8;
+      const rotX = -ny * 6;
+      bouquetWrapper.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      handleTilt(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        handleTilt(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener('mouseleave', () => {
+      bouquetWrapper.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  </script>
+</body>
+</html>
